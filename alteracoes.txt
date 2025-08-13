@@ -1,0 +1,310 @@
+Histórico de Alterações
+
+Data: 2025-08-10 19:30
+Descrição: Criação do componente Countdown.
+Código:
+```javascript
+import React from 'react';
+import './Countdown.css';
+
+const Countdown = ({ days, hours, minutes, seconds }) => {
+  return (
+    <div className="countdown-container">
+      <div className="countdown-item">
+        <span>{days}</span>
+        <p>Dias</p>
+      </div>
+      <div className="countdown-item">
+        <span>{hours}</span>
+        <p>Horas</p>
+      </div>
+      <div className="countdown-item">
+        <span>{minutes}</span>
+        <p>Minutos</p>
+      </div>
+      <div className="countdown-item">
+        <span>{seconds}</span>
+        <p>Segundos</p>
+      </div>
+    </div>
+  );
+};
+
+export default Countdown;
+```
+
+Data: 2025-08-10 19:35
+Descrição: Estilização do componente Countdown.
+Código:
+```css
+.countdown-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.countdown-item {
+  margin: 0 20px;
+  text-align: center;
+}
+
+.countdown-item span {
+  font-size: 4rem;
+  font-weight: bold;
+}
+
+.countdown-item p {
+  font-size: 1.5rem;
+  margin-top: 10px;
+}
+```
+
+Data: 2025-08-10 19:40
+Descrição: Implementação da lógica do countdown no App.js.
+Código:
+```javascript
+import React, { useState, useEffect } from 'react';
+import Countdown from './Countdown';
+import './App.css';
+
+function App() {
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  });
+
+  function calculateTimeLeft() {
+    const difference = +new Date('2026-06-15T23:59:00') - +new Date();
+    let timeLeft = {};
+
+    if (difference > 0) {
+      timeLeft = {
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((difference / 1000 / 60) % 60),
+        seconds: Math.floor((difference / 1000) % 60),
+      };
+    }
+
+    return timeLeft;
+  }
+
+  const { days, hours, minutes, seconds } = timeLeft;
+
+  return (
+    <div className="App">
+      <div className="App-content">
+        {Object.keys(timeLeft).length > 0 ? (
+          <Countdown days={days} hours={hours} minutes={minutes} seconds={seconds} />
+        ) : (
+          <h1 className="end-message">Fim das aulas</h1>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default App;
+```
+
+Data: 2025-08-10 19:45
+Descrição: Estilização do App.css para centralizar o conteúdo e aplicar o tema de cores.
+Código:
+```css
+.App {
+  background-color: #007bff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-content {
+  text-align: center;
+}
+
+.end-message {
+  font-size: 4rem;
+  font-weight: bold;
+}
+```
+
+Data: 2025-08-10 20:00
+Descrição: Importação da fonte Poppins no index.css.
+Código:
+```css
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+```
+
+Data: 2025-08-10 20:05
+Descrição: Adição do título "ADEUS UNICAP" no App.js.
+Código:
+```javascript
+import React, { useState, useEffect } from 'react';
+import Countdown from './Countdown';
+import './App.css';
+
+function App() {
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  });
+
+  function calculateTimeLeft() {
+    const difference = +new Date('2026-06-15T23:59:00') - +new Date();
+    let timeLeft = {};
+
+    if (difference > 0) {
+      timeLeft = {
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((difference / 1000 / 60) % 60),
+        seconds: Math.floor((difference / 1000) % 60),
+      };
+    }
+
+    return timeLeft;
+  }
+
+  const { days, hours, minutes, seconds } = timeLeft;
+
+  return (
+    <div className="App">
+      <div className="App-content">
+        <h1 className="main-title">ADEUS UNICAP</h1>
+        {Object.keys(timeLeft).length > 0 ? (
+          <Countdown days={days} hours={hours} minutes={minutes} seconds={seconds} />
+        ) : (
+          <h1 className="end-message">Fim das aulas</h1>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default App;
+```
+
+Data: 2025-08-10 20:10
+Descrição: Alteração do background para preto, cor do texto para branco e adição de animação de fade-in no App.css.
+Código:
+```css
+.App {
+  background-color: #000000;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: #FFFFFF;
+}
+
+.App-content {
+  text-align: center;
+  animation: fadeIn 2s;
+}
+
+.main-title {
+  font-size: 5rem;
+  font-weight: bold;
+  margin-bottom: 50px;
+}
+
+.end-message {
+  font-size: 4rem;
+  font-weight: bold;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+```
+
+Data: 2025-08-10 20:15
+Descrição: Modernização do layout do Countdown.css.
+Código:
+```css
+.countdown-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #FFFFFF;
+}
+
+.countdown-item {
+  margin: 0 30px;
+  text-align: center;
+}
+
+.countdown-item span {
+  font-size: 6rem;
+  font-weight: bold;
+}
+
+.countdown-item p {
+  font-size: 2rem;
+  margin-top: 15px;
+}
+```
+
+Data: 2025-08-10 20:20
+Descrição: Adição de um fundo animado com gradiente no App.css.
+Código:
+```css
+.App {
+  background: linear-gradient(-45deg, #000000, #1a1a1a, #000000, #1a1a1a);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: #FFFFFF;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+```

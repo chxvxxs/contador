@@ -1,0 +1,21 @@
+.countdown-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #FFFFFF;
+}
+
+.countdown-item {
+  margin: 0 30px;
+  text-align: center;
+}
+
+.countdown-item span {
+  font-size: 6rem;
+  font-weight: bold;
+}
+
+.countdown-item p {
+  font-size: 2rem;
+  margin-top: 15px;
+}
